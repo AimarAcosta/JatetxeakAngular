@@ -1,17 +1,39 @@
-<h2>Euskadiko jatetxeak</h2>
+<h2>Euskadiko jatetxeak ({{ iragaziak().length }} emaitza)</h2>
 
-<div class="mb-3">
-  <label class="form-label">Bilatu herria:</label>
-  <input
-    type="text"
-    class="form-control"
-    [ngModel]="bilaketa()"
-    (ngModelChange)="bilaketa.set($event)"
-  />
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Bilatu herria:</label>
+    <input
+      type="text"
+      class="form-control"
+      [ngModel]="bilaketa()"
+      (ngModelChange)="bilaketaAldatu($event)"
+    />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Lurraldea:</label>
+    <select class="form-select" [ngModel]="lurraldea()" (ngModelChange)="lurraldeaAldatu($event)">
+      <option value="">Lurralde guztiak</option>
+      @for (l of lurraldeak(); track l) {
+        <option [value]="l">{{ l }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Herria:</label>
+    <select class="form-select" [ngModel]="herria()" (ngModelChange)="herriaAldatu($event)">
+      <option value="">Herri guztiak</option>
+      @for (h of herriak(); track h) {
+        <option [value]="h">{{ h }}</option>
+      }
+    </select>
+  </div>
 </div>
 
-<table class="table table-striped table-hover">
-  <thead class="table-dark">
+<table>
+  <thead>
     <tr>
       <th>Izena</th>
       <th>Herria</th>
@@ -20,15 +42,24 @@
     </tr>
   </thead>
   <tbody>
-    @for (j of jatetxeak(); track j.id) {
+    @for (j of iragaziak() | paginate: { itemsPerPage: 20, currentPage: orria() }; track j.id) {
       <tr>
         <td>{{ j.documentName }}</td>
         <td>{{ herriaLortu(j) || '-' }}</td>
         <td>{{ j.territory || '-' }}</td>
         <td>
-          <button class="btn btn-sm btn-primary">Xehetasunak</button>
+          <a [routerLink]="['/xehetasuna', j.id]"> Xehetasunak </a>
         </td>
       </tr>
     }
   </tbody>
 </table>
+
+<div>
+  <pagination-controls
+    (pageChange)="orria.set($event)"
+    previousLabel="Aurrekoa"
+    nextLabel="Hurrengoa"
+    [autoHide]="true"
+  />
+</div>

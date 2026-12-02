@@ -1,0 +1,58 @@
+:host > a {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.375rem 0.75rem;
+  color: #6c757d;
+  border: 1px solid #6c757d;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+article {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  overflow: hidden;
+}
+
+header {
+  background: #212529;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+header h2 {
+  margin: 0;
+}
+
+article > div {
+  padding: 1rem;
+}
+
+article > div > p {
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-top: 0;
+}
+
+hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid #dee2e6;
+}
+
+article > div > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+:host > p {
+  color: #6c757d;
+}
+
+@media (max-width: 768px) {
+  article > div > div {
+    grid-template-columns: 1fr;
+  }
+}

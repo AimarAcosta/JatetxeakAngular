@@ -1,1 +1,30 @@
-<p>jatetxe-xehetasuna works!</p>
+<a routerLink="/">&larr; Itzuli</a>
+
+@if (jatetxea(); as j) {
+  <article>
+    <header>
+      <h2>{{ j.documentName }}</h2>
+    </header>
+
+    <div>
+      <p>
+        {{ j.documentDescription || 'Ez dago deskribapenik eskuragarri.' }}
+      </p>
+
+      <hr />
+
+      <div>
+        <div>
+          <p><strong>Herria:</strong> {{ j.municipality || j.locality || '-' }}</p>
+          <p><strong>Lurraldea:</strong> {{ j.territory || '-' }}</p>
+        </div>
+        <div>
+          <p><strong>Helbidea:</strong> {{ j.address || 'Ez dago eskuragarri' }}</p>
+          <p><strong>Telefonoa:</strong> {{ j.phone || '-' }}</p>
+        </div>
+      </div>
+    </div>
+  </article>
+} @else {
+  <p>Datuak kargatzen...</p>
+}
